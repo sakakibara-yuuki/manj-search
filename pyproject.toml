@@ -1,0 +1,20 @@
+[project]
+name = "manj-search"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "sakakibara yuuki", email = "sakakilabo0000@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "meilisearch>=0.38.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.scripts]
+manj-search = "manj_search:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
