@@ -72,6 +72,40 @@ MAN_PAGES_SETTINGS = {
 }
 
 
+def setting_ai_powered_search():
+
+    #  TODO: これ意味ある？
+    doc_template = "This is a man-pages about '{{doc.command}}'. overview is '{{doc.description}}'"
+
+    return {
+        "gemini": {
+            "source": "rest",
+            "dimensions": 3072,
+            "documentTemplate": doc_template,
+            "headers": {
+                "Content-Type": "application/json",
+                "x-goog-api-key": os.getenv("GEMINI_API_KEY"),
+            },
+            "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:batchEmbedContents",
+            "request": {
+                "requests": [
+                    {
+                        "model": "models/gemini-embedding-001",
+                        "content": {"parts": [{"text": "{{text}}"}]},
+                    },
+                    "{{..}}",## TODO: how to use it ?
+                ]
+            },
+            "response": {
+                "embeddings": [
+                    {"values": "{{embedding}}"},
+                    "{{..}}"## TODO: how to use it ?
+                ]
+            },
+        }
+    }
+
+
 def setup_man_pages_index():
     """Create or update the man-pages index with proper settings."""
     client = get_client()
